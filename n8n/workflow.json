@@ -1,0 +1,154 @@
+{
+  "name": "Security Log Analyzer Orchestrator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "command": ".venv\\Scripts\\python.exe Claude\\main.py sample_logs\\auth_log_sample.txt"
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000002",
+      "name": "Run Claude Analyzer",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [450, 200]
+    },
+    {
+      "parameters": {
+        "command": ".venv\\Scripts\\python.exe Google\\main.py sample_logs\\auth_log_sample.txt"
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000003",
+      "name": "Run Google Analyzer",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [450, 400]
+    },
+    {
+      "parameters": {
+        "command": "type output\\claude_results.json"
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000004",
+      "name": "Read Claude Results",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [700, 200]
+    },
+    {
+      "parameters": {
+        "command": "type output\\google_results.json"
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000005",
+      "name": "Read Google Results",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [700, 400]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000006",
+      "name": "Merge Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [950, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the results from both analyzers.\n// Item 0 = Claude results, Item 1 = Google results.\nconst items = $input.all();\n\nlet claudeResults, googleResults;\n\ntry {\n  claudeResults = JSON.parse(items[0].json.stdout);\n} catch (e) {\n  claudeResults = { error: 'Failed to parse Claude results', raw: items[0].json.stdout };\n}\n\ntry {\n  googleResults = JSON.parse(items[1].json.stdout);\n} catch (e) {\n  googleResults = { error: 'Failed to parse Google results', raw: items[1].json.stdout };\n}\n\nreturn [{\n  json: {\n    comparison: {\n      claude: {\n        platform: claudeResults.platform || 'Claude Agent SDK',\n        model: claudeResults.model || 'Unknown',\n        entries_analyzed: claudeResults.entries_analyzed || 0,\n        timestamp: claudeResults.timestamp || 'Unknown',\n        findings: claudeResults.findings || claudeResults.error\n      },\n      google: {\n        platform: googleResults.platform || 'Google ADK',\n        model: googleResults.model || 'Unknown',\n        entries_analyzed: googleResults.entries_analyzed || 0,\n        timestamp: googleResults.timestamp || 'Unknown',\n        findings: googleResults.findings || googleResults.error\n      }\n    }\n  }\n}];"
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000007",
+      "name": "Format Comparison",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Claude Analyzer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Run Google Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Claude Analyzer": {
+      "main": [
+        [
+          {
+            "node": "Read Claude Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Google Analyzer": {
+      "main": [
+        [
+          {
+            "node": "Read Google Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Claude Results": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Google Results": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Results": {
+      "main": [
+        [
+          {
+            "node": "Format Comparison",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0
+}

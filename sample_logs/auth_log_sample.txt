@@ -1,0 +1,31 @@
+Jan 15 08:02:14 webserver01 sshd[12045]: Accepted publickey for admin from 10.0.1.50 port 52341 ssh2
+Jan 15 08:05:33 webserver01 sshd[12102]: Accepted publickey for deploy from 10.0.1.51 port 48872 ssh2
+Jan 15 08:12:01 webserver01 CRON[12200]: (root) CMD (/usr/bin/logrotate /etc/logrotate.conf)
+Jan 15 08:15:44 webserver01 sshd[12301]: Failed password for root from 203.0.113.45 port 39211 ssh2
+Jan 15 08:15:46 webserver01 sshd[12301]: Failed password for root from 203.0.113.45 port 39211 ssh2
+Jan 15 08:15:48 webserver01 sshd[12301]: Failed password for root from 203.0.113.45 port 39211 ssh2
+Jan 15 08:15:50 webserver01 sshd[12301]: Failed password for root from 198.51.100.22 port 41022 ssh2
+Jan 15 08:15:52 webserver01 sshd[12301]: Failed password for root from 198.51.100.22 port 41022 ssh2
+Jan 15 08:15:54 webserver01 sshd[12301]: Failed password for root from 192.0.2.88 port 37654 ssh2
+Jan 15 08:16:01 webserver01 sshd[12301]: Failed password for admin from 192.0.2.88 port 37660 ssh2
+Jan 15 08:16:03 webserver01 sshd[12301]: Failed password for admin from 192.0.2.88 port 37660 ssh2
+Jan 15 08:20:11 webserver01 sshd[12400]: Accepted publickey for admin from 10.0.1.50 port 52890 ssh2
+Jan 15 08:30:00 webserver01 CRON[12500]: (www-data) CMD (/usr/local/bin/backup.sh)
+Jan 15 09:01:22 webserver01 sshd[12601]: Accepted password for jsmith from 45.33.32.156 port 44210 ssh2
+Jan 15 09:01:45 webserver01 sudo: jsmith : TTY=pts/1 ; PWD=/home/jsmith ; USER=root ; COMMAND=/bin/bash
+Jan 15 09:02:10 webserver01 sudo: jsmith : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+Jan 15 09:05:33 webserver01 sshd[12700]: Accepted publickey for deploy from 10.0.1.51 port 49100 ssh2
+Jan 15 09:10:00 webserver01 CRON[12800]: (root) CMD (/usr/bin/apt-get update -qq)
+Jan 15 09:15:22 webserver01 kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e SRC=185.220.101.34 DST=10.0.1.10 PROTO=TCP SPT=45678 DPT=3389 LEN=44
+Jan 15 09:15:24 webserver01 kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e SRC=185.220.101.34 DST=10.0.1.10 PROTO=TCP SPT=45680 DPT=445 LEN=44
+Jan 15 09:15:26 webserver01 kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e SRC=185.220.101.34 DST=10.0.1.10 PROTO=TCP SPT=45682 DPT=22 LEN=44
+Jan 15 09:15:28 webserver01 kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e SRC=185.220.101.34 DST=10.0.1.10 PROTO=TCP SPT=45684 DPT=8080 LEN=44
+Jan 15 09:30:00 webserver01 CRON[12900]: (www-data) CMD (/usr/local/bin/health_check.sh)
+Jan 15 10:00:15 webserver01 sshd[13001]: Accepted publickey for admin from 10.0.1.50 port 53200 ssh2
+Jan 15 10:45:33 webserver01 sshd[13100]: Accepted password for jsmith from 45.33.32.156 port 44500 ssh2
+Jan 15 10:46:01 webserver01 sudo: jsmith : TTY=pts/2 ; PWD=/home/jsmith ; USER=root ; COMMAND=/usr/bin/scp -r /var/lib/postgresql/data jsmith@198.51.100.99:/tmp/
+Jan 15 11:00:00 webserver01 CRON[13200]: (root) CMD (/usr/bin/logrotate /etc/logrotate.conf)
+Jan 15 11:15:22 webserver01 sshd[13301]: Accepted publickey for deploy from 10.0.1.51 port 49500 ssh2
+Jan 15 12:00:00 webserver01 CRON[13400]: (www-data) CMD (/usr/local/bin/backup.sh)
+Jan 15 12:30:44 webserver01 sshd[13500]: Failed password for root from 203.0.113.45 port 40100 ssh2
+Jan 15 12:30:46 webserver01 sshd[13500]: Failed password for root from 203.0.113.45 port 40100 ssh2

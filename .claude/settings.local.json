@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-developer-platform)",
+      "Skill(claude-developer-platform:*)",
+      "Bash(\"D:\\\\Program Files\\\\Python311\\\\python.exe\" -c \"import claude_agent_sdk; print\\(dir\\(claude_agent_sdk\\)\\)\")",
+      "Bash(D:/Apps/AIcybersec/AI_Agents/.venv/Scripts/pip.exe install claude-agent-sdk)"
+    ],
+    "additionalDirectories": [
+      "d:\\Apps\\AIcybersec\\AI_Agents"
+    ]
+  }
+}
